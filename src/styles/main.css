@@ -1,1 +1,205 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: Arena Editorial (Light) x Mythic Lobby (Dark) */
+:root {
+  color-scheme: light dark;
+
+  --mh-bg: #E9E6DE;
+  --mh-surface: #FAF9F5;
+  --mh-surface-alt: #F0EDE6;
+  --mh-border: #BEB9AD;
+  --mh-control-border: #7C776B;
+  --mh-text: #14171A;
+  --mh-muted: #474E57;
+  --mh-accent: #C83219;
+  --mh-accent-hover: #A82812;
+  --mh-accent-fg: #FFFFFF;
+  --mh-accent-soft: #FAEBE8;
+  --mh-gold: #8F5B05;
+  --mh-gold-soft: #F7EEDB;
+  --mh-success: #15803D;
+  --mh-success-soft: #E5F4EA;
+  --mh-danger: #B91C1C;
+  --mh-danger-soft: #FBEAEA;
+  --mh-focus: #C83219;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root.dark {
+  color-scheme: dark;
+
+  --mh-bg: #0E1113;
+  --mh-surface: #161B1F;
+  --mh-surface-alt: #1E242B;
+  --mh-border: #2C333B;
+  --mh-control-border: #647182;
+  --mh-text: #F2F4F7;
+  --mh-muted: #A3ACB8;
+  --mh-accent: #EE5B40;
+  --mh-accent-hover: #F2725B;
+  --mh-accent-fg: #0E1113;
+  --mh-accent-soft: #2E1915;
+  --mh-gold: #E5A93B;
+  --mh-gold-soft: #292214;
+  --mh-success: #4ADE80;
+  --mh-success-soft: #13291C;
+  --mh-danger: #F87171;
+  --mh-danger-soft: #2D1618;
+  --mh-focus: #E5A93B;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--mh-bg);
+    color: var(--mh-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--mh-bg);
+    color: var(--mh-text);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: "Barlow Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  /* R-39: Pointer cursor on all enabled interactive controls, not-allowed on disabled */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* R-32: High-contrast visible focus indicator */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--mh-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll containment & styling (modern-web-guidance: dialog) */
+dialog.mh-dialog {
+  background-color: var(--mh-surface);
+  color: var(--mh-text);
+  border: 1px solid var(--mh-control-border);
+  border-radius: 0.5rem;
+  padding: 0;
+  margin: auto;
+  max-width: min(92vw, 36rem);
+  width: 100%;
+  max-height: 90dvh;
+}
+
+dialog.mh-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.mh-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.mh-dialog::backdrop {
+  background-color: rgba(10, 12, 15, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Surface helpers tied to design tokens */
+.mh-card {
+  background-color: var(--mh-surface);
+  border: 1px solid var(--mh-border);
+}
+
+.mh-surface-alt {
+  background-color: var(--mh-surface-alt);
+}
+
+.mh-input {
+  background-color: var(--mh-surface-alt);
+  color: var(--mh-text);
+  border: 1px solid var(--mh-control-border);
+  border-radius: 0.375rem;
+  padding: 0.625rem 0.75rem;
+  min-height: 44px;
+  width: 100%;
+  transition: border-color 150ms ease;
+}
+
+.mh-input::placeholder {
+  color: var(--mh-muted);
+  opacity: 0.85;
+}
+
+.mh-input[aria-invalid="true"] {
+  border-color: var(--mh-danger);
+  background-color: var(--mh-danger-soft);
+}
+
+.mh-btn-primary {
+  background-color: var(--mh-accent);
+  color: var(--mh-accent-fg);
+  border: 1px solid transparent;
+  min-height: 44px;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.mh-btn-primary:hover:not(:disabled) {
+  background-color: var(--mh-accent-hover);
+}
+
+.mh-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mh-btn-secondary {
+  background-color: transparent;
+  color: var(--mh-text);
+  border: 1px solid var(--mh-control-border);
+  min-height: 44px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mh-btn-secondary:hover:not(:disabled) {
+  background-color: var(--mh-surface-alt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
