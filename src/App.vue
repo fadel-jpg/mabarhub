@@ -44,14 +44,14 @@ provide('openDiscordModal', openDiscordModal)
     <!-- Skip link for keyboard navigation (R-32) -->
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#EE5B40] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0E1113]"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--mh-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--mh-accent-fg)]"
     >
       Langsung ke konten utama
     </a>
 
     <AppNavbar @open-create-party="openCreatePartyModal" />
 
-    <main id="main-content" class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">
+    <main id="main-content" class="mx-auto w-full max-w-6xl flex-1 px-6 py-7 sm:py-10 lg:px-8">
       <RouterView />
     </main>
 

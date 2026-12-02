@@ -45,7 +45,7 @@ watch(
       style="background: linear-gradient(155deg, #1B2026 0%, #111417 100%);"
     >
       <div class="flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 rounded-sm bg-[#EE5B40] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#0E1113]">
+        <span class="inline-flex items-center gap-1.5 rounded-sm bg-[var(--mh-accent)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--mh-accent-fg)]">
           <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
           <span>{{ tournament.region }}</span>
         </span>

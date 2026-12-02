@@ -17,7 +17,27 @@ function loadStored(key, fallbackFactory) {
   return fallbackFactory()
 }
 
-const parties = ref(loadStored(PARTIES_KEY, createInitialParties))
+function loadStoredParties() {
+  const loaded = loadStored(PARTIES_KEY, createInitialParties)
+  const nowMs = Date.now()
+  const HOUR = 60 * 60 * 1000
+  // Segarkan durasi otomatis untuk kartu demo bawaan (id 101-106) agar tidak kedaluwarsa saat dibuka di hari presentasi
+  return loaded.map((party) => {
+    const isDemoSeed = party && party.id >= 101 && party.id <= 106
+    const expired = party?.expiresAt && new Date(party.expiresAt).getTime() <= nowMs
+    if (isDemoSeed && party.status === 'open' && expired) {
+      const hours = Number(party.durationHours) || 3
+      return {
+        ...party,
+        createdAt: new Date(nowMs - 30 * 60 * 1000).toISOString(),
+        expiresAt: new Date(nowMs + Math.max(1, hours - 0.5) * HOUR).toISOString(),
+      }
+    }
+    return party
+  })
+}
+
+const parties = ref(loadStoredParties())
 const tournaments = ref(loadStored(TOURNAMENTS_KEY, createInitialTournaments))
 const nowTick = ref(Date.now())
 const toastMessage = ref('')

@@ -29,7 +29,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
   <header class="sticky top-0 z-40 border-b border-[#2C333B] bg-[#14171A] text-[#F2F4F7]">
     <nav
       aria-label="Navigasi utama"
-      class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3"
+      class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-3 lg:px-8"
     >
       <!-- Brand Wordmark -->
       <RouterLink
@@ -37,9 +37,9 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
         class="inline-flex min-h-[44px] items-center gap-2 text-[#F2F4F7] hover:opacity-90"
         @click="menuOpen = false"
       >
-        <span class="inline-block h-6 w-1.5 bg-[#EE5B40]" aria-hidden="true"></span>
+        <span class="inline-block h-6 w-1.5 bg-[var(--mh-accent)]" aria-hidden="true"></span>
         <span class="font-display text-2xl font-extrabold tracking-wide uppercase">
-          Mabar<span class="text-[#EE5B40]">Hub</span>
+          Mabar<span class="text-[var(--mh-accent)]">Hub</span>
         </span>
       </RouterLink>
 
@@ -49,7 +49,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
           <RouterLink
             :to="link.to"
             class="inline-flex min-h-[44px] items-center rounded px-3 py-2 text-sm font-medium text-[#C5CCD6] transition hover:bg-[#1E242B] hover:text-white"
-            active-class="bg-[#1E242B] !text-white font-semibold border-b-2 border-[#EE5B40] rounded-b-none"
+            active-class="bg-[#1E242B] !text-white font-semibold border-b-2 border-[var(--mh-accent)] rounded-b-none"
           >
             {{ link.label }}
           </RouterLink>
@@ -73,7 +73,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 
         <button
           type="button"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#EE5B40] px-4 py-2 text-sm font-bold text-[#0E1113] transition hover:bg-[#F2725B]"
+          class="mh-btn-primary inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-bold"
           @click="emit('open-create-party')"
         >
           <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -113,14 +113,14 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
     <div
       v-if="menuOpen"
       id="mobile-nav-panel"
-      class="border-t border-[#2C333B] bg-[#14171A] px-4 py-4 lg:hidden"
+      class="border-t border-[#2C333B] bg-[#14171A] px-6 py-4 lg:hidden"
     >
       <ul class="flex flex-col gap-1.5">
         <li v-for="link in navLinks" :key="link.to">
           <RouterLink
             :to="link.to"
             class="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#C5CCD6] hover:bg-[#1E242B] hover:text-white"
-            active-class="bg-[#1E242B] !text-white font-semibold border-l-2 border-[#EE5B40]"
+            active-class="bg-[#1E242B] !text-white font-semibold border-l-2 border-[var(--mh-accent)]"
             @click="menuOpen = false"
           >
             {{ link.label }}
@@ -131,7 +131,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
       <div class="mt-4 border-t border-[#2C333B] pt-4">
         <button
           type="button"
-          class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#EE5B40] px-4 py-2.5 text-sm font-bold text-[#0E1113] hover:bg-[#F2725B]"
+          class="mh-btn-primary flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold"
           @click="
             menuOpen = false;
             emit('open-create-party')

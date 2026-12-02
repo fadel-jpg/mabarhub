@@ -9,16 +9,15 @@ const { openParties, tournaments, togglePartyStatus } = useMabarStore()
 const openCreatePartyModal = inject('openCreatePartyModal')
 const openDiscordModal = inject('openDiscordModal')
 
-const featuredParty = computed(() => openParties.value[0] || null)
 const previewParties = computed(() => openParties.value.slice(0, 3))
 const upcomingTournaments = computed(() => tournaments.value.slice(0, 2))
 </script>
 
 <template>
   <div class="space-y-12 sm:space-y-16">
-    <!-- Section 1: Asymmetric Split Hero (RHYTHM 2, One Focal Point) -->
-    <section class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-7">
+    <!-- Section 1: Clean Focused Hero (No duplicate party card) -->
+    <section class="grid grid-cols-1 items-end gap-8 border-b border-[var(--mh-border)] pb-10 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-8">
         <p class="text-xs font-bold uppercase tracking-wider text-[var(--mh-accent)]">
           Komunitas MLBB Balikpapan &amp; Kalimantan Timur
         </p>
@@ -27,7 +26,7 @@ const upcomingTournaments = computed(() => tournaments.value.slice(0, 2))
           Cari Party MLBB Tanpa Tabrakan Role dan Pantau Turnamen Lokal
         </h1>
 
-        <p class="mt-4 max-w-xl text-base leading-relaxed text-[var(--mh-muted)]">
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--mh-muted)]">
           Saring rekan mabar berdasarkan lane kosong dan bracket bintang Immortal (100-199 sampai 500++), lalu lanjut verifikasi tangkapan layar rank dan voice chat langsung di Discord.
         </p>
 
@@ -49,53 +48,30 @@ const upcomingTournaments = computed(() => tournaments.value.slice(0, 2))
             <span>Buka Slot Party</span>
           </button>
         </div>
-
-        <!-- Live Real Counts from Store (R-17: 100% real reactive data, zero invented numbers) -->
-        <dl class="mt-8 grid max-w-lg grid-cols-2 gap-4 border-t border-[var(--mh-border)] pt-5">
-          <div>
-            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--mh-muted)]">
-              Party Aktif Saat Ini
-            </dt>
-            <dd class="font-display mt-1 text-3xl font-extrabold text-[var(--mh-text)]">
-              {{ openParties.length }} <span class="font-sans text-sm font-medium text-[var(--mh-muted)]">slot terbuka</span>
-            </dd>
-          </div>
-          <div>
-            <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--mh-muted)]">
-              Agenda Turnamen Kaltim
-            </dt>
-            <dd class="font-display mt-1 text-3xl font-extrabold text-[var(--mh-gold)]">
-              {{ tournaments.length }} <span class="font-sans text-sm font-medium text-[var(--mh-muted)]">jadwal terdata</span>
-            </dd>
-          </div>
-        </dl>
       </div>
 
-      <!-- Right Column: Live Featured LFG Snapshot -->
-      <div class="lg:col-span-5">
-        <div class="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[var(--mh-muted)]">
-          <span>Party Terbaru di Papan</span>
-          <RouterLink to="/lfg" class="text-[var(--mh-accent)] hover:underline">
-            Buka semua feed
-          </RouterLink>
+      <!-- Right Column: Live Reactive Summary (Real store data, zero card duplication) -->
+      <dl class="grid grid-cols-2 gap-3 lg:col-span-4 lg:grid-cols-1">
+        <div class="mh-card rounded-md p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--mh-muted)]">
+            Party Aktif Saat Ini
+          </dt>
+          <dd class="font-display mt-1 text-3xl font-extrabold text-[var(--mh-text)]">
+            {{ openParties.length }}
+            <span class="font-sans text-sm font-medium text-[var(--mh-muted)]">slot terbuka</span>
+          </dd>
         </div>
 
-        <PartyCard
-          v-if="featuredParty"
-          :party="featuredParty"
-          @contact-discord="openDiscordModal"
-          @toggle-status="togglePartyStatus"
-        />
-
-        <EmptyState
-          v-else
-          icon="fa-solid fa-gamepad"
-          title="Belum Ada Party Aktif"
-          description="Semua slot party sebelumnya sudah penuh atau berakhir. Buka slot baru agar pemain lain bisa bergabung."
-          action-label="Buka Slot Party"
-          @action="openCreatePartyModal"
-        />
-      </div>
+        <div class="mh-card rounded-md p-4">
+          <dt class="text-xs font-semibold uppercase tracking-wide text-[var(--mh-muted)]">
+            Agenda Turnamen Kaltim
+          </dt>
+          <dd class="font-display mt-1 text-3xl font-extrabold text-[var(--mh-gold)]">
+            {{ tournaments.length }}
+            <span class="font-sans text-sm font-medium text-[var(--mh-muted)]">jadwal terdata</span>
+          </dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Section 2: Active Party Feed Preview -->

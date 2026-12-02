@@ -12,8 +12,8 @@
   --mh-control-border: #7C776B;
   --mh-text: #14171A;
   --mh-muted: #474E57;
-  --mh-accent: #C83219;
-  --mh-accent-hover: #A82812;
+  --mh-accent: #C02D15;
+  --mh-accent-hover: #9F230F;
   --mh-accent-fg: #FFFFFF;
   --mh-accent-soft: #FAEBE8;
   --mh-gold: #8F5B05;
@@ -22,7 +22,7 @@
   --mh-success-soft: #E5F4EA;
   --mh-danger: #B91C1C;
   --mh-danger-soft: #FBEAEA;
-  --mh-focus: #C83219;
+  --mh-focus: #C02D15;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
